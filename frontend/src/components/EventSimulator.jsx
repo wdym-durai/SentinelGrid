@@ -91,71 +91,78 @@ export default function EventSimulator({ onNewIncident }) {
   };
 
   return (
-    <div className="bg-yellow-950 border-t-2 border-yellow-700 px-6 py-4">
+    <div className="border-t-2 border-yellow-800 bg-sg-panel">
+      <div className="px-6 py-4">
 
-      {/* Header */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="text-yellow-400 text-sm font-bold font-mono">
-          ⚠️ [PROTOTYPE] SIMULATED / PROTOTYPE FUNCTIONALITY
-        </span>
-        <span className="text-xs text-yellow-600">
-          — This panel simulates camera/event input. Not a real camera feed.
-        </span>
-      </div>
-
-      {/* Controls row */}
-      <div className="flex items-center gap-3 flex-wrap">
-
-        {/* Event type selector */}
-        <div className="flex flex-col gap-1 flex-1 min-w-48">
-          <label className="text-xs text-yellow-600">Select Simulated Event Type</label>
-          <select
-            value={selectedIndex}
-            onChange={(e) => setSelectedIndex(Number(e.target.value))}
-            className="bg-yellow-900 border border-yellow-700 text-yellow-100 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-yellow-400"
-          >
-            {EVENT_TYPES.map((event, index) => (
-              <option key={index} value={index}>
-                [{event.severity}] {event.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Preview of what will be sent */}
-        <div className="flex flex-col gap-1 text-xs text-yellow-600 min-w-48">
-          <span>📍 {selectedEvent.location.label}</span>
-          <span>📷 {selectedEvent.cameraId}</span>
-          <span className={`font-bold ${
-            selectedEvent.severity === 'HIGH'   ? 'text-red-400' :
-            selectedEvent.severity === 'MEDIUM' ? 'text-yellow-400' :
-                                                   'text-green-400'
-          }`}>
-            Severity: {selectedEvent.severity}
+        {/* Section header */}
+        <div className="flex items-center gap-3 mb-3">
+          <div className="flex items-center gap-2">
+            <span className="text-yellow-400 text-sm font-bold font-mono">
+              ⚠️ [PROTOTYPE] SIMULATED
+            </span>
+            <span className="text-xs bg-yellow-950 border border-yellow-800 text-yellow-600 px-2 py-0.5 rounded font-mono">
+              NOT LIVE CAMERA
+            </span>
+          </div>
+          <span className="text-xs text-gray-500 hidden sm:inline">
+            Simulates camera/event input for demonstration. No real camera is connected.
           </span>
         </div>
 
-        {/* Trigger button */}
-        <button
-          onClick={handleTrigger}
-          disabled={triggering}
-          className="bg-yellow-600 hover:bg-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold px-6 py-2.5 rounded-lg transition-colors text-sm whitespace-nowrap"
-        >
-          {triggering ? '⏳ Triggering...' : '🚨 Trigger Simulated Event'}
-        </button>
-      </div>
+        {/* Controls row */}
+        <div className="flex items-end gap-3 flex-wrap">
 
-      {/* Result message */}
-      {lastResult && (
-        <div className={`mt-2 text-xs px-3 py-1.5 rounded ${
-          lastResult.type === 'success'
-            ? 'bg-green-950 text-green-400 border border-green-800'
-            : 'bg-red-950 text-red-400 border border-red-800'
-        }`}>
-          {lastResult.type === 'success' ? '✅' : '❌'} {lastResult.message}
+          {/* Event type selector */}
+          <div className="flex flex-col gap-1 flex-1 min-w-48">
+            <label className="text-xs text-gray-400">Select Simulated Event Type</label>
+            <select
+              value={selectedIndex}
+              onChange={(e) => setSelectedIndex(Number(e.target.value))}
+              className="bg-sg-dark border border-sg-border text-gray-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-blue-500 transition-colors"
+            >
+              {EVENT_TYPES.map((event, index) => (
+                <option key={index} value={index}>
+                  [{event.severity}] {event.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Preview */}
+          <div className="flex flex-col gap-0.5 text-xs text-gray-500 min-w-48">
+            <span>📍 {selectedEvent.location.label}</span>
+            <span>📷 {selectedEvent.cameraId}</span>
+            <span className={`font-bold ${
+              selectedEvent.severity === 'HIGH'   ? 'text-red-400' :
+              selectedEvent.severity === 'MEDIUM' ? 'text-amber-400' :
+                                                     'text-blue-400'
+            }`}>
+              Severity: {selectedEvent.severity}
+            </span>
+          </div>
+
+          {/* Trigger button */}
+          <button
+            onClick={handleTrigger}
+            disabled={triggering}
+            className="bg-yellow-600 hover:bg-yellow-500 disabled:opacity-50 disabled:cursor-not-allowed text-black font-bold px-6 py-2.5 rounded-lg transition-colors text-sm whitespace-nowrap shadow"
+          >
+            {triggering ? '⏳ Triggering...' : '🚨 Trigger Simulated Event'}
+          </button>
         </div>
-      )}
 
+        {/* Result message */}
+        {lastResult && (
+          <div className={`mt-2 text-xs px-3 py-1.5 rounded ${
+            lastResult.type === 'success'
+              ? 'bg-green-950 text-green-400 border border-green-800'
+              : 'bg-red-950 text-red-400 border border-red-800'
+          }`}>
+            {lastResult.type === 'success' ? '✅' : '❌'} {lastResult.message}
+          </div>
+        )}
+
+      </div>
     </div>
   );
 }

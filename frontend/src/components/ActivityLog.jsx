@@ -10,10 +10,42 @@
 import React from 'react';
 
 const TYPE_STYLES = {
-  created:   { icon: '🟢', color: 'text-blue-400',  label: 'CREATED'   },
-  verified:  { icon: '✅', color: 'text-green-400', label: 'VERIFIED'  },
-  dismissed: { icon: '⚫', color: 'text-gray-400',  label: 'DISMISSED' },
-  preloaded: { icon: '📋', color: 'text-gray-500',  label: 'PRE-EXISTING' },
+  created:   {
+    icon: (
+      <span className="w-5 h-5 flex items-center justify-center rounded-full bg-blue-950 border border-blue-700 text-blue-400 text-xs flex-shrink-0">
+        +
+      </span>
+    ),
+    labelColor: 'text-blue-400',
+    label: 'NEW',
+  },
+  verified:  {
+    icon: (
+      <span className="w-5 h-5 flex items-center justify-center rounded-full bg-green-950 border border-green-700 text-green-400 text-xs flex-shrink-0">
+        ✓
+      </span>
+    ),
+    labelColor: 'text-green-400',
+    label: 'VERIFIED',
+  },
+  dismissed: {
+    icon: (
+      <span className="w-5 h-5 flex items-center justify-center rounded-full bg-gray-800 border border-gray-600 text-gray-400 text-xs flex-shrink-0">
+        ✕
+      </span>
+    ),
+    labelColor: 'text-gray-400',
+    label: 'DISMISSED',
+  },
+  preloaded: {
+    icon: (
+      <span className="w-5 h-5 flex items-center justify-center rounded-full bg-gray-800 border border-gray-700 text-gray-500 text-xs flex-shrink-0">
+        ·
+      </span>
+    ),
+    labelColor: 'text-gray-500',
+    label: 'PRE-EXISTING',
+  },
 };
 
 function formatTime(isoString) {
@@ -33,7 +65,9 @@ export default function ActivityLog({ logs }) {
         <h2 className="text-xs font-semibold text-gray-300 uppercase tracking-wider">
           Activity Log
         </h2>
-        <span className="text-xs text-gray-500">{logs.length} events</span>
+        <span className="text-xs text-gray-500 font-mono bg-sg-dark px-2 py-0.5 rounded">
+          {logs.length} events
+        </span>
       </div>
 
       {/* Log entries */}
@@ -49,25 +83,27 @@ export default function ActivityLog({ logs }) {
             return (
               <div
                 key={entry.id}
-                className="flex items-start gap-2 px-2 py-1.5 rounded hover:bg-sg-dark transition-colors"
+                className="flex items-center gap-2.5 px-2 py-1.5 rounded hover:bg-sg-dark transition-colors"
               >
                 {/* Icon */}
-                <span className="text-sm flex-shrink-0 mt-0.5">{style.icon}</span>
+                {style.icon}
 
-                {/* Message body */}
-                <div className="flex-1 min-w-0">
-                  <span className={`text-xs font-mono font-semibold ${style.color}`}>
-                    {style.label}
+                {/* Label */}
+                <span className={`text-xs font-mono font-semibold flex-shrink-0 w-20 ${style.labelColor}`}>
+                  {style.label}
+                </span>
+
+                {/* Incident title */}
+                <span className="text-xs text-gray-300 flex-1 truncate">
+                  {entry.incidentTitle}
+                </span>
+
+                {/* Operator (if any) */}
+                {entry.operator && (
+                  <span className="text-xs text-gray-500 flex-shrink-0 hidden sm:inline">
+                    {entry.operator}
                   </span>
-                  <span className="text-xs text-gray-300 ml-1.5 truncate">
-                    {entry.incidentTitle}
-                  </span>
-                  {entry.operator && (
-                    <span className="text-xs text-gray-500 ml-1">
-                      — by {entry.operator}
-                    </span>
-                  )}
-                </div>
+                )}
 
                 {/* Timestamp */}
                 <span className="text-xs text-gray-600 flex-shrink-0 font-mono">

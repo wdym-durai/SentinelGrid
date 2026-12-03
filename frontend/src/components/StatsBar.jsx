@@ -12,10 +12,38 @@ export default function StatsBar({ incidents }) {
   const total     = incidents.length;
 
   const stats = [
-    { label: 'Total Incidents',  value: total,     color: 'text-blue-400',   bg: 'bg-blue-950',   border: 'border-blue-800' },
-    { label: 'Open — Awaiting Review', value: open, color: 'text-red-400',   bg: 'bg-red-950',    border: 'border-red-800' },
-    { label: 'Verified by Operator',   value: verified,  color: 'text-green-400', bg: 'bg-green-950',  border: 'border-green-800' },
-    { label: 'Dismissed',        value: dismissed, color: 'text-gray-400',   bg: 'bg-gray-900',   border: 'border-gray-700' },
+    {
+      label: 'Open — Awaiting Review',
+      value: open,
+      valueColor: 'text-red-400',
+      labelColor: 'text-red-300',
+      bg: 'bg-sg-panel',
+      leftBorder: 'border-l-4 border-l-red-500',
+    },
+    {
+      label: 'Verified by Operator',
+      value: verified,
+      valueColor: 'text-green-400',
+      labelColor: 'text-green-300',
+      bg: 'bg-sg-panel',
+      leftBorder: 'border-l-4 border-l-green-500',
+    },
+    {
+      label: 'Dismissed',
+      value: dismissed,
+      valueColor: 'text-gray-400',
+      labelColor: 'text-gray-400',
+      bg: 'bg-sg-panel',
+      leftBorder: 'border-l-4 border-l-gray-500',
+    },
+    {
+      label: 'Total Incidents',
+      value: total,
+      valueColor: 'text-blue-400',
+      labelColor: 'text-blue-300',
+      bg: 'bg-sg-panel',
+      leftBorder: 'border-l-4 border-l-blue-500',
+    },
   ];
 
   return (
@@ -23,10 +51,10 @@ export default function StatsBar({ incidents }) {
       {stats.map((stat) => (
         <div
           key={stat.label}
-          className={`flex flex-col items-center justify-center px-3 py-2 rounded-lg border ${stat.bg} ${stat.border}`}
+          className={`flex flex-col px-4 py-3 rounded-lg border border-sg-border ${stat.bg} ${stat.leftBorder}`}
         >
-          <span className={`text-2xl font-bold ${stat.color}`}>{stat.value}</span>
-          <span className="text-xs text-gray-400 mt-1 text-center">{stat.label}</span>
+          <span className={`text-3xl font-bold leading-none ${stat.valueColor}`}>{stat.value}</span>
+          <span className={`text-xs mt-1.5 ${stat.labelColor}`}>{stat.label}</span>
         </div>
       ))}
     </div>

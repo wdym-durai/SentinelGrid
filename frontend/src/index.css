@@ -1,37 +1,91 @@
-/* Tailwind CSS base directives — do not remove these three lines */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Global styles for the control-room dark theme */
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
-  background-color: #0a0e1a;
-  color: #e5e7eb;
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background-color: #0d1117;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Leaflet map container must have an explicit height */
+/* ── Scrollbar ─────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e2a3a; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #243040; }
+
+/* ── Map container ─────────────────────────────────────────────────────────── */
 .map-container {
-  height: 300px;
+  height: 240px;
   width: 100%;
   border-radius: 0.5rem;
   overflow: hidden;
   z-index: 0;
 }
 
-/* Scrollbar styling for incident feed */
-::-webkit-scrollbar {
-  width: 6px;
+/* ── Leaflet dark overlay ──────────────────────────────────────────────────── */
+.leaflet-tile { filter: brightness(0.75) saturate(0.6) hue-rotate(180deg); }
+.leaflet-container { background: #0d1117; }
+
+/* ── LIVE dot pulse ────────────────────────────────────────────────────────── */
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,68,68,0.5); }
+  50%       { opacity: 0.8; box-shadow: 0 0 0 5px rgba(239,68,68,0); }
 }
-::-webkit-scrollbar-track {
-  background: #111827;
+.live-dot { animation: live-pulse 1.6s ease-in-out infinite; }
+
+/* ── Cyan accent pulse ─────────────────────────────────────────────────────── */
+@keyframes cyan-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(6,182,212,0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(6,182,212,0); }
 }
-::-webkit-scrollbar-thumb {
-  background: #374151;
-  border-radius: 3px;
+.cyan-dot { animation: cyan-pulse 2s ease-in-out infinite; }
+
+/* ── Skeleton loading ──────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #4b5563;
+.skeleton {
+  background: linear-gradient(90deg, #161f2e 25%, #1e2a3a 50%, #161f2e 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* ── Toast slide-in ────────────────────────────────────────────────────────── */
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.toast-enter { animation: toast-in 0.25s ease-out forwards; }
+
+/* ── Page transitions ──────────────────────────────────────────────────────── */
+@keyframes page-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: page-fade 0.2s ease-out forwards; }
+
+/* ── Command palette backdrop ──────────────────────────────────────────────── */
+.palette-backdrop {
+  backdrop-filter: blur(4px);
+  background: rgba(8,12,24,0.7);
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
